@@ -1,0 +1,83 @@
+{
+  "ml_features": [
+    "trip_distance",
+    "fare_amount",
+    "tip_amount",
+    "total_amount",
+    "passenger_count",
+    "trip_duration_min",
+    "speed_mph",
+    "fare_per_mile",
+    "pickup_hour",
+    "pickup_dow"
+  ],
+  "contamination": 0.05,
+  "n_estimators": 200,
+  "total_records": 3437239,
+  "clean_records": 2164230,
+  "quarantine_records": 1273009,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "roc_auc": 0.9034,
+  "rule_violation_summary": {
+    "neg_fare": 26827,
+    "neg_distance": 0,
+    "zero_distance": 124638,
+    "neg_passengers": 1028704,
+    "zero_passengers": 1042155,
+    "neg_tip": 45,
+    "neg_total": 27399,
+    "extreme_fare": 52,
+    "extreme_dist": 122,
+    "extreme_pass": 1028713,
+    "invalid_time_order": 40623
+  },
+  "benchmark": [
+    {
+      "batch_size": 1000,
+      "rule_only_s": 0.0304,
+      "hybrid_s": 0.0629,
+      "rule_throughput": 32885,
+      "hybrid_throughput": 15907,
+      "rule_latency_ms": 30.41,
+      "hybrid_latency_ms": 62.87
+    },
+    {
+      "batch_size": 5000,
+      "rule_only_s": 0.0572,
+      "hybrid_s": 0.1105,
+      "rule_throughput": 87406,
+      "hybrid_throughput": 45234,
+      "rule_latency_ms": 57.2,
+      "hybrid_latency_ms": 110.54
+    },
+    {
+      "batch_size": 10000,
+      "rule_only_s": 0.0804,
+      "hybrid_s": 0.1522,
+      "rule_throughput": 124380,
+      "hybrid_throughput": 65698,
+      "rule_latency_ms": 80.4,
+      "hybrid_latency_ms": 152.21
+    },
+    {
+      "batch_size": 25000,
+      "rule_only_s": 0.1766,
+      "hybrid_s": 0.3306,
+      "rule_throughput": 141569,
+      "hybrid_throughput": 75628,
+      "rule_latency_ms": 176.59,
+      "hybrid_latency_ms": 330.57
+    },
+    {
+      "batch_size": 50000,
+      "rule_only_s": 0.3453,
+      "hybrid_s": 0.6433,
+      "rule_throughput": 144810,
+      "hybrid_throughput": 77719,
+      "rule_latency_ms": 345.28,
+      "hybrid_latency_ms": 643.35
+    }
+  ]
+}
